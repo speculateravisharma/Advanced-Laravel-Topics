@@ -1,34 +1,98 @@
 <?php
 
-use GuzzleHttp\Middleware;
+use App\Models\User;
+use App\Models\Post;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use App\Models\Profile;
+
+use App\Http\Controllers\Posts\PostsController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Route::get('/post/{id}', function ($id) {
-//     return "Post with the ID: " . $id;
-// });
+Route::get('/create-user', function () {
 
-// Route::get("/posts/{slug}/comments/{comment}", function($slug, $comment) {
-//     return "here is the post slug:" . $slug . "here is its comments: " . $comment;
-// });
+    // Create User
+    // $user = User::firstOrCreate(
+    //     ['email' => 'john2@example.com'],
+    //     [
+    //         'name' => 'John Doe',
+    //         'password' => Hash::make('123456')
+    //     ]
+    // );
 
-// Route::get('/user/{name?}', function ($name = "Guest User") {
-//     return 'Your name is: ' . $name;
-// });
+    // // Create User Profile
+    // $user->profile()->firstOrCreate(
+    //     [],
+    //     [
+    //         'bio' => 'Laravel Developer',
+    //         'phone' => '8376984180',
+    //         'address' => 'New Delhi'
+    //     ]
+    // );
 
-Route::prefix("posts")->name("posts.")->middleware("age:12")->group(function(){
-    Route::get("/", function(){
-        return view("all-posts");
-    })->middleware("age:12")->name("all.posts");   //posts.all.posts
+    // Create Post
+    // Post::create([
+    //     'title' => 'title',
+    //     'body' => 'bio 2',
+    //     'subtitle' => '019938923',
+    // ]);
 
-    Route::get("/post/{id}", function($id){        
-        return "here is the post with id of :" . $id;
-    })->name("single");
+    App\Models\Tag::create([
+        'name' => "Tech",
+    ]);
 
-    Route::get("/delete-post/{id}", function($id){        
-        return "post deleted with id of :" . $id;
-    })->name("delete.post");
+    return 'User, profile and post created successfully!';
+
 });
+
+
+
+
+Route::get('/get-user-profile', function () {
+
+    // $user = User::where('email', 'john2@example.com')->first();
+
+    // if (!$user) {
+    //     return 'User not found!';
+    // }
+
+    // if (!$user->profile) {
+    //     return 'Profile not found!';
+    // }
+
+    // return $user->profile->bio;
+
+    $profile  = App\Models\Profile::find(3);
+    return $profile->user;
+
+});
+
+Route::get("/get-user-post",function(){
+    
+    $user = \App\Models\User::with('posts')->get();
+
+    // return $user->posts;
+
+    // foreach($user->posts as $post) {
+    //     echo $post->title;
+    // }
+
+    return view("post-user",compact("user"));
+
+    // $post = \App\Models\Post\Post::find(3);
+
+    // return $post->user;
+
+    $user->posts()->create([
+        'title'=>'My Fourth Post',
+        'body'=>'Hello Laravel 4',
+        'subtitle'=>'Hello Laravel 4',
+        'image'=>'laravel.png',
+    ]);
+
+});
+
+Route::get('/get-tags-posts', [PostsController::class, 'ManyToMany']);
