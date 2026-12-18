@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 17, 2026 at 01:40 AM
+-- Generation Time: Dec 18, 2026 at 04:19 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -159,7 +159,9 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29'),
 (2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29'),
 (3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24'),
-(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-13 18:06:06');
+(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-13 18:06:06'),
+(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34'),
+(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34');
 
 -- --------------------------------------------------------
 
@@ -180,12 +182,14 @@ CREATE TABLE `post_tag` (
 --
 
 INSERT INTO `post_tag` (`id`, `post_id`, `tag_id`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, NULL, NULL),
-(2, 1, 2, NULL, NULL),
-(3, 1, 3, NULL, NULL),
-(4, 4, 1, NULL, NULL),
-(5, 4, 2, NULL, NULL),
-(6, 4, 3, NULL, NULL);
+(16, 4, 1, NULL, NULL),
+(17, 4, 2, NULL, NULL),
+(18, 4, 3, NULL, NULL),
+(19, 6, 1, NULL, NULL),
+(20, 6, 2, NULL, NULL),
+(21, 6, 3, NULL, NULL),
+(22, 7, 1, NULL, NULL),
+(23, 7, 2, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -237,7 +241,8 @@ CREATE TABLE `tags` (
 INSERT INTO `tags` (`id`, `name`, `created_at`, `updated_at`) VALUES
 (1, 'Sport', '2026-12-13 20:57:34', '2026-12-13 20:57:34'),
 (2, 'Design', '2026-12-13 20:58:21', '2026-12-13 20:58:21'),
-(3, 'Tech', '2026-12-13 20:58:41', '2026-12-13 20:58:41');
+(3, 'Tech', '2026-12-13 20:58:41', '2026-12-13 20:58:41'),
+(4, 'Laravel', '2026-12-16 21:42:11', '2026-12-16 21:42:11');
 
 -- --------------------------------------------------------
 
@@ -383,13 +388,13 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `post_tag`
 --
 ALTER TABLE `post_tag`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `profiles`
@@ -401,7 +406,7 @@ ALTER TABLE `profiles`
 -- AUTO_INCREMENT for table `tags`
 --
 ALTER TABLE `tags`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `users`
