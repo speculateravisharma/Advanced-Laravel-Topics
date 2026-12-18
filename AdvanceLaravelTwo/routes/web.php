@@ -29,19 +29,27 @@ Route::get('/get-user-profile', function () {
 
 });
 
-Route::get("/get-user-post",function(){
-    
-    $user = \App\Models\User::with('posts')->get();
 
-    return view("post-user",compact("user"));
+Route::get('/get-user-post', function () {
 
+    // Find a single user
+    $user = \App\Models\User::findOrFail(1);
+
+    // Create a post for this user
     $user->posts()->create([
-        'title'=>'My Fourth Post',
-        'body'=>'Hello Laravel 4',
-        'subtitle'=>'Hello Laravel 4',
-        'image'=>'laravel.png',
+        'title' => 'My Fourth Post',
+        'body' => 'Hello Laravel 4',
+        'subtitle' => 'Hello Laravel 4',
+        'image' => 'laravel.png',
     ]);
 
+    // Load the user's posts
+    $user->load('posts');
+
+    // Return the view
+    return view('post-user', compact('user'));
+
 });
+
 
 Route::get('/get-tags-posts', [PostsController::class, 'ManyToMany']);

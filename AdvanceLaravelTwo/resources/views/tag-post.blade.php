@@ -8,7 +8,7 @@
 
 
 
-<!DOCTYPE html>
+{{-- <!DOCTYPE html>
 <html>
 <head>
     <title>Tags to Posts</title>
@@ -28,4 +28,15 @@
     @endforeach
 
 </body>
-</html>
+</html> --}}
+
+
+@foreach ($tags as $tag)
+    <h2>{{$tag->name}}</h2>
+    @foreach ($tag->posts as $post)
+        
+        <p>{{ $post->title }}</p> <br/>
+        <p>{{ $post->subtitle }}</p> <br/>
+
+    @endforeach
+@endforeach
