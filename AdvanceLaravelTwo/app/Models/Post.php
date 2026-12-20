@@ -1,11 +1,14 @@
 <?php
 
 namespace App\Models;
+
+use App\Models\Scopes\ActiveScope;
 use App\Models\Tag;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Post extends Model
 {
@@ -17,6 +20,12 @@ class Post extends Model
         'image',
     ];
 
+    protected function title():Attribute {
+        return Attribute::make(
+            get:fn($value) => ucwords($value)
+        );
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -26,4 +35,27 @@ class Post extends Model
     {
         return $this->belongsToMany(Tag::class);
     }
+
+    
+    public function scopeStatus($query)
+    {
+        return $query->where('status', 1);
+    }
+
+    public function scopeUserId($query, $userId)
+    {
+        return $query->where("user_id",$userId);
+    }
+
+    public function scopeHasTags($query)
+    {
+        return $query->whereHas("tags");
+    }
+
+    // public static function booted(){
+    //     static::withoutGlobalScopes();
+    // }
+
+    
+
 }

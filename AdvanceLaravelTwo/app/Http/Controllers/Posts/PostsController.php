@@ -15,8 +15,29 @@ class PostsController extends Controller
     
     public function ManyToMany()
     {
+
         $tags = Tag::with("posts")->get();
 
         return view("tags-posts",compact("tags"));
     }
+
+    public function MyScopes() {
+
+        $posts = Post::all();
+
+        $postsforUser2 = Post::where("user_id",2)->get();
+
+        return $posts;
+
+    }
+
+    public function accessors() {
+
+        $posts = Post::all();
+
+        return $posts;
+
+    }  
+
+    
 }

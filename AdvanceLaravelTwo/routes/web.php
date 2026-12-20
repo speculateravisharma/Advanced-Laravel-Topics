@@ -53,3 +53,8 @@ Route::get('/get-user-post', function () {
 
 
 Route::get('/get-tags-posts', [PostsController::class, 'ManyToMany']);
+
+Route::get('/scope-posts', [PostsController::class, 'MyScopes']);
+
+Route::get('/all-posts', [PostsController::class, 'accessors']);
+

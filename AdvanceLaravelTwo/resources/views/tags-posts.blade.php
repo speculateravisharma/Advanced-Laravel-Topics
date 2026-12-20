@@ -31,12 +31,23 @@
 </html> --}}
 
 
-@foreach ($tags as $tag)
+{{-- @foreach ($tags as $tag)
     <h2>{{$tag->name}}</h2>
     @foreach ($tag->posts as $post)
         
         <p>{{ $post->title }}</p> <br/>
         <p>{{ $post->subtitle }}</p> <br/>
 
+    @endforeach
+@endforeach --}}
+
+@foreach ($tags as $tag)
+    <h2>{{ $tag->name }}</h2>
+
+    @foreach ($tag->posts as $post)
+    
+        <p>{{ $post->title }}</p> <br/>
+        <p>{{ $post->subtitle }}</p> <br/>
+    
     @endforeach
 @endforeach
