@@ -31,13 +31,36 @@ class PostsController extends Controller
 
     }
 
-    public function accessors() {
+    
+    
+    public function accessors()
+    {
+        // Get all posts with their tags
+        $posts = Post::with('tags')->get();
+
+        // Get posts having a user profile
+        $postsWithUserProfile = Post::whereHas('user.profile')->get();
+
+        
+
+        //Get posts having the Sport tag
+        // $postsWithTagSport = Post::whereHas('tags', function ($q) {
+        //     $q->where('name', 'Sport');
+        // })->with(['tags' => function ($q) {
+        //     $q->where('name', 'Sport');
+        // }])->get();
 
         $posts = Post::all();
 
-        return $posts;
+        foreach($posts as $post){
+            echo $post->user->name;
+            echo "<br>";
+        }
 
-    }  
+        //return $postsWithTagSport;
+    }
+
+
 
     
 }
