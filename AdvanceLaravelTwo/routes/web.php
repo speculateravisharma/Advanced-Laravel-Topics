@@ -14,11 +14,32 @@ Route::get('/', function () {
 
 Route::get('/create-user', function () {
 
-    App\Models\Tag::create([
-        'name' => "Tech",
+    // App\Models\Tag::create([
+    //     'name' => "Tech",
+    // ]);
+
+    $post = App\Models\Post::find(7);
+
+    $post->update([
+        "title" => "new title updated"
+
     ]);
 
-    return 'User, profile and post created successfully!';
+    // App\Models\User::create([
+    //     'name'=>'Deepika',
+    //     'email' => 'Deepika@gmail.com',
+    //     'password' =>'password123',
+    // ]);
+
+    // Post::create([
+    //     'title' => 'Title for post seven',
+    //     'body' => 'bio 7',
+    //     'subtitle' => 'bio 7',
+    //     'user_id' => 2,
+    //     'image' => 'pic.png'
+    // ]);
+
+    return 'Each word capitalize successfully!';
 
 });
 
@@ -57,4 +78,6 @@ Route::get('/get-tags-posts', [PostsController::class, 'ManyToMany']);
 Route::get('/scope-posts', [PostsController::class, 'MyScopes']);
 
 Route::get('/all-posts', [PostsController::class, 'accessors']);
+
+Route::get('/all-posts-stats', [PostsController::class, 'postStat']);
 

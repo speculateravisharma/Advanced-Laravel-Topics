@@ -20,9 +20,15 @@ class Post extends Model
         'image',
     ];
 
+    // protected function title():Attribute {
+    //     return Attribute::make(
+    //         get:fn($value) => ucwords($value)
+    //     );
+    // }
+
     protected function title():Attribute {
         return Attribute::make(
-            get:fn($value) => ucwords($value)
+            set: fn($value) => ucwords($value)
         );
     }
 
@@ -49,7 +55,8 @@ class Post extends Model
 
     public function scopeHasTags($query)
     {
-        return $query->whereHas("tags");
+        echo $query->whereHas("tags");
+        echo "<br/>";
     }
 
     // public static function booted(){

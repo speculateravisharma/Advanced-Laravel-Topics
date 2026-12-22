@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Post;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class User extends Authenticatable
 {
@@ -44,7 +45,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            // 'password' => 'hashed',
         ];
     }
 
@@ -56,4 +57,10 @@ class User extends Authenticatable
     public function posts(){
         return $this->hasMany(Post::class,"user_id","id");
     }
+
+    // protected function password():Attribute{
+    //     return Attribute::make(
+    //         set: fn($value)=>bcrypt($value)
+    //     );
+    // }
 }

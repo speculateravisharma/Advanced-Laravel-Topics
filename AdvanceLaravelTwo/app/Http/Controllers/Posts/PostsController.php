@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Posts;
 
+use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Tag;
@@ -50,17 +51,17 @@ class PostsController extends Controller
         //     $q->where('name', 'Sport');
         // }])->get();
 
-        $posts = Post::all();
+        $posts = Post::with('user')->get();
 
-        foreach($posts as $post){
-            echo $post->user->name;
-            echo "<br>";
-        }
-
-        //return $postsWithTagSport;
+        return view('accessors',compact('posts'));
+        
     }
 
 
+    public function postStat(){
+        $users = User::withCount("posts")->get();
+        return $users;
+    }
 
     
 }
