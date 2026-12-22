@@ -60,10 +60,13 @@ class PostsController extends Controller
 
     public function postStat(){
         $users = User::withCount("posts")->get();
-        foreach($users as $user){
-            echo $user->name . "-" . $user->posts_count;
-            echo "<br/>";
-        }
+        
+        // foreach($users as $user){
+        //     echo $user->name . "-" . $user->posts_count;
+        //     echo "<br/>";
+        // }
+
+        return view("all-posts",compact("users"));
 
         // return $users;
     }
