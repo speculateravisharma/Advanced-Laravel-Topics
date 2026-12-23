@@ -57,10 +57,4 @@ class User extends Authenticatable
     public function posts(){
         return $this->hasMany(Post::class,"user_id","id");
     }
-
-    // protected function password():Attribute{
-    //     return Attribute::make(
-    //         set: fn($value)=>bcrypt($value)
-    //     );
-    // }
 }
