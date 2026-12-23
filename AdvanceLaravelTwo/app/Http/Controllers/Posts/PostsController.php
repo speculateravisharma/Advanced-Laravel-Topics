@@ -71,11 +71,16 @@ class PostsController extends Controller
         //     echo "<br/>";
         // }
         
-        $users = User::withSum('posts','views')->get();
+        //$users = User::withSum('posts','views')->get();
 
+        $post = Post::find(7);
+
+        $post->tags()->attach([1,2]);
+
+        $posts = Post::withCount("tags")->get();
 
         //return $users;
 
-        return $users;
+        return $posts;
     }    
 }
