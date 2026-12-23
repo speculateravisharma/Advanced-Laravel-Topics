@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 20, 2026 at 05:11 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 23, 2026 at 02:05 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -121,7 +121,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (6, '2026_12_13_134447_add_foreign_key_to_post_table', 1),
 (7, '2026_12_14_004713_create_tags_table', 2),
 (8, '2026_12_14_005116_create_post_tag_table', 3),
-(9, '2026_12_19_140403_add_status_to_posts_table', 4);
+(9, '2026_12_19_140403_add_status_to_posts_table', 4),
+(10, '2026_12_23_125439_add_views_to_posts_table', 5);
 
 -- --------------------------------------------------------
 
@@ -150,23 +151,24 @@ CREATE TABLE `posts` (
   `image` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `status` varchar(255) NOT NULL DEFAULT '0'
+  `status` varchar(255) NOT NULL DEFAULT '0',
+  `views` int(11) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `posts`
 --
 
-INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `created_at`, `updated_at`, `status`) VALUES
-(1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0'),
-(2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0'),
-(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0'),
-(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-13 18:06:06', '1'),
-(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '0'),
-(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '1'),
-(8, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 15:51:08', '2026-12-18 15:51:08', '0'),
-(9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1'),
-(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1');
+INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `created_at`, `updated_at`, `status`, `views`) VALUES
+(1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0', 0),
+(2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0', 0),
+(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0', 0),
+(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-13 18:06:06', '1', 0),
+(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '0', 0),
+(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '1', 0),
+(8, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 15:51:08', '2026-12-18 15:51:08', '0', 0),
+(9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0),
+(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0);
 
 -- --------------------------------------------------------
 
@@ -225,6 +227,15 @@ CREATE TABLE `sessions` (
   `payload` longtext NOT NULL,
   `last_activity` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sessions`
+--
+
+INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('EFsH5SNUuxddtXVGxywnxzV7VZwlWJp7DXQQen31', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRmNFb29nVHdTQzBXcTVYZGpTOGRTR1libU51R3hDQ253M0ZzUG5UQiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMtc3RhdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1798031075),
+('jrZtDA7bMIAwgmfhzlAU5wvzLjqNq04SsPmFWdjb', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiU2V0VzMyeHI2Ynp5cjdRWnFHcFFnSE9FaVVDR3JzQzJwb09SUlVGdSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1797855581),
+('qe7AVSP8UhcNqbwEkRV4BdOp5dDcx1fK0c6sjagR', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMGJwV1g3YVVaMkkzU0d2Vndlem5QSDZ2bGhQRDNmM1hQZkdzVko2NyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1797859342);
 
 -- --------------------------------------------------------
 
@@ -387,7 +398,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `posts`
