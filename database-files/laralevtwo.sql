@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 24, 2026 at 04:58 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 24, 2026 at 02:18 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -165,11 +165,12 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0', 0, NULL),
 (2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0', 0, NULL),
 (3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0', 0, NULL),
-(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-23 22:05:57', '1', 0, '2026-12-23 22:05:57'),
-(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '0', 0, NULL),
+(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-24 07:28:05', '1', 0, '2026-12-24 07:28:05'),
+(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-24 07:31:20', '0', 0, '2026-12-24 07:31:20'),
 (7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-23 21:54:20', '1', 0, NULL),
 (9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
-(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL);
+(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
+(11, 'My Extra Post', 1, 'Hello Laravel Extra Post', 'Hello Laravel Extra Post', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -236,6 +237,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('bNw6lULWSeGqOVNvyJvk93ilvvBanyVH73H6SCtl', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVFJicWdYYnczMnBuZjNDa1VaWk16dW5MSnFZMmpOUFA1M1FZaFhyMiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMtcXVlcnkiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1798118194),
 ('EFsH5SNUuxddtXVGxywnxzV7VZwlWJp7DXQQen31', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRmNFb29nVHdTQzBXcTVYZGpTOGRTR1libU51R3hDQ253M0ZzUG5UQiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMtc3RhdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1798031075),
 ('jrZtDA7bMIAwgmfhzlAU5wvzLjqNq04SsPmFWdjb', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiU2V0VzMyeHI2Ynp5cjdRWnFHcFFnSE9FaVVDR3JzQzJwb09SUlVGdSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1797855581),
 ('qe7AVSP8UhcNqbwEkRV4BdOp5dDcx1fK0c6sjagR', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMGJwV1g3YVVaMkkzU0d2Vndlem5QSDZ2bGhQRDNmM1hQZkdzVko2NyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1797859342);
@@ -407,7 +409,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `post_tag`

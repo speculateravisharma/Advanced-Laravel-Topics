@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Tag;
+use Illuminate\Support\Facades\DB;
 
 class PostsController extends Controller
 {
@@ -62,4 +63,10 @@ class PostsController extends Controller
         return view("all-posts",compact("posts"));
   
     }    
+
+    public function queryBuilder(){
+        //$posts = DB::table("posts")->where("status",1)->get();
+        $posts = Post::where('status',1)->get();
+        return $posts;
+    }
 }

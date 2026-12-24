@@ -81,3 +81,5 @@ Route::get('/all-posts', [PostsController::class, 'accessors']);
 
 Route::get('/all-posts-stats', [PostsController::class, 'postStat']);
 
+Route::get('/all-posts-query', [PostsController::class, 'queryBuilder']);
+
