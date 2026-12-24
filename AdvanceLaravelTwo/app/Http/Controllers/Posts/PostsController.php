@@ -48,9 +48,18 @@ class PostsController extends Controller
 
     public function postStat(){
 
-        $user = User::find(1);
+        // $user = User::find(1);
 
-        return $user->posts()->onlyTrashed()->get();
+        // return $user->posts()->onlyTrashed()->get();
+
+        //Post::withTrashed()->find(4)->restore();
+
+        // $post = Post::find(6);
+        // $post->delete();
+
+        $posts = Post::onlyTrashed()->paginate(1);
+
+        return view("all-posts",compact("posts"));
   
     }    
 }
