@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 23, 2026 at 02:05 PM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.3.37
+-- Generation Time: Dec 24, 2026 at 04:58 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -122,7 +122,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (7, '2026_12_14_004713_create_tags_table', 2),
 (8, '2026_12_14_005116_create_post_tag_table', 3),
 (9, '2026_12_19_140403_add_status_to_posts_table', 4),
-(10, '2026_12_23_125439_add_views_to_posts_table', 5);
+(10, '2026_12_23_125439_add_views_to_posts_table', 5),
+(11, '2026_12_24_030607_add_soft_deletes_to_posts_table', 6);
 
 -- --------------------------------------------------------
 
@@ -152,23 +153,23 @@ CREATE TABLE `posts` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   `status` varchar(255) NOT NULL DEFAULT '0',
-  `views` int(11) DEFAULT 0
+  `views` int(11) DEFAULT 0,
+  `deleted_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `posts`
 --
 
-INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `created_at`, `updated_at`, `status`, `views`) VALUES
-(1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0', 0),
-(2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0', 0),
-(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0', 0),
-(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-13 18:06:06', '1', 0),
-(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '0', 0),
-(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '1', 0),
-(8, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 15:51:08', '2026-12-18 15:51:08', '0', 0),
-(9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0),
-(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0);
+INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `created_at`, `updated_at`, `status`, `views`, `deleted_at`) VALUES
+(1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0', 0, NULL),
+(2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0', 0, NULL),
+(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0', 0, NULL),
+(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-23 22:05:57', '1', 0, '2026-12-23 22:05:57'),
+(6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-18 02:27:34', '0', 0, NULL),
+(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-23 21:54:20', '1', 0, NULL),
+(9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
+(10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -196,7 +197,9 @@ INSERT INTO `post_tag` (`id`, `post_id`, `tag_id`, `created_at`, `updated_at`) V
 (20, 6, 2, NULL, NULL),
 (21, 6, 3, NULL, NULL),
 (22, 7, 1, NULL, NULL),
-(23, 7, 2, NULL, NULL);
+(23, 7, 2, NULL, NULL),
+(24, 7, 1, NULL, NULL),
+(25, 7, 2, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -398,7 +401,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `posts`
@@ -410,7 +413,7 @@ ALTER TABLE `posts`
 -- AUTO_INCREMENT for table `post_tag`
 --
 ALTER TABLE `post_tag`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `profiles`
