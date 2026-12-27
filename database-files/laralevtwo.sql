@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 24, 2026 at 02:18 PM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.3.37
+-- Generation Time: Dec 27, 2026 at 03:31 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -164,8 +164,8 @@ CREATE TABLE `posts` (
 INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `created_at`, `updated_at`, `status`, `views`, `deleted_at`) VALUES
 (1, 'My First Laravel Post', 1, 'Learning Laravel 12', 'This is my first post created using Laravel.', 'pic.jpg', '2026-12-01 14:29:29', '2026-12-05 14:29:29', '0', 0, NULL),
 (2, 'two My two Laravel Post', 1, 'two Learning Laravel 12', 'two This is my first post created using Laravel.', 'twopic.jpg', '2026-12-02 14:29:29', '2026-12-07 14:29:29', '0', 0, NULL),
-(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '0', 0, NULL),
-(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-24 07:28:05', '1', 0, '2026-12-24 07:28:05'),
+(3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '1', 0, NULL),
+(4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-24 23:18:03', '1', 101, NULL),
 (6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-24 07:31:20', '0', 0, '2026-12-24 07:31:20'),
 (7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-23 21:54:20', '1', 0, NULL),
 (9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),

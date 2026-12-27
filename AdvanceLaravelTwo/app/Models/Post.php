@@ -30,11 +30,11 @@ class Post extends Model
     //     );
     // }
 
-    protected function title():Attribute {
-        return Attribute::make(
-            set: fn($value) => ucwords($value)
-        );
-    }
+    // protected function title():Attribute {
+    //     return Attribute::make(
+    //         set: fn($value) => ucwords($value)
+    //     );
+    // }
 
     public function user(): BelongsTo
     {
@@ -47,21 +47,21 @@ class Post extends Model
     }
 
     
-    public function scopeStatus($query)
-    {
-        return $query->where('status', 1);
-    }
+    // public function scopeStatus($query)
+    // {
+    //     return $query->where('status', 1);
+    // }
 
-    public function scopeUserId($query, $userId)
-    {
-        return $query->where("user_id",$userId);
-    }
+    // public function scopeUserId($query, $userId)
+    // {
+    //     return $query->where("user_id",$userId);
+    // }
 
-    public function scopeHasTags($query)
-    {
-        echo $query->whereHas("tags");
-        echo "<br/>";
-    }
+    // public function scopeHasTags($query)
+    // {
+    //     echo $query->whereHas("tags");
+    //     echo "<br/>";
+    // }
 
     // public static function booted(){
     //     static::withoutGlobalScopes();

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Builder;
 
 class PostsController extends Controller
 {
@@ -49,24 +50,35 @@ class PostsController extends Controller
 
     public function postStat(){
 
-        // $user = User::find(1);
+        $posts = Post::onlyTrashed()->paginate(1);        
 
-        // return $user->posts()->onlyTrashed()->get();
-
-        //Post::withTrashed()->find(4)->restore();
-
-        // $post = Post::find(6);
-        // $post->delete();
-
-        $posts = Post::onlyTrashed()->paginate(1);
-
-        return view("all-posts",compact("posts"));
+        Post::withTrashed()->find(4)->restore();
   
     }    
 
-    public function queryBuilder(){
-        //$posts = DB::table("posts")->where("status",1)->get();
-        $posts = Post::where('status',1)->get();
+    
+    public function queryBuilder()
+    {
+        
+        Post::withTrashed()->find(4)->restore();
+
+        $posts = DB::table('posts')
+            ->join('users', 'users.id', '=', 'posts.user_id')
+            ->where('posts.status', 1)
+            ->orderBy('posts.created_at', 'desc')
+            ->select('posts.*', 'users.name')
+            ->get();
+
+        
+        $posts = Post::where('status', 1)
+            ->where(function (Builder $query): void {
+                $query->where('views', '>', 100);
+                $query->orWhere("user_id", 1);
+            })
+            ->get();
+
         return $posts;
+
     }
+
 }
