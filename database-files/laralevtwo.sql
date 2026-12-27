@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 27, 2026 at 03:31 AM
+-- Generation Time: Dec 27, 2026 at 10:23 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -170,7 +170,8 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-23 21:54:20', '1', 0, NULL),
 (9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
 (10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
-(11, 'My Extra Post', 1, 'Hello Laravel Extra Post', 'Hello Laravel Extra Post', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '0', 0, NULL);
+(11, 'My Extra Post', 1, 'Hello Laravel Extra Post', 'Hello Laravel Extra Post', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '0', 0, NULL),
+(13, 'post 1406', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/Ke5uwalL65aowlPGKjmuXRf6ib1olqEuRn8aJ7oC.png', '2026-12-27 03:06:12', '2026-12-27 03:06:12', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -409,7 +410,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `post_tag`

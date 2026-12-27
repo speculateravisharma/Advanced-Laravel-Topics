@@ -83,3 +83,7 @@ Route::get('/all-posts-stats', [PostsController::class, 'postStat']);
 
 Route::get('/all-posts-query', [PostsController::class, 'queryBuilder']);
 
+Route::get('/file-upload-form', [PostsController::class, 'fileForm']);
+
+Route::post('/store-file-upload-form', [PostsController::class, 'storeFile'])->name("file.store");
+

@@ -8,6 +8,7 @@ use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 
 class PostsController extends Controller
 {
@@ -81,4 +82,40 @@ class PostsController extends Controller
 
     }
 
+    public function fileForm(){
+        return view("upload-files");
+    }
+
+    public function storeFile(Request $request){
+
+        //$file = $request->file("image");
+
+        // if($request->hasFile("image") && $file->isValid()){
+        //     return $file;
+        // } else {
+        //     echo "file not uploaded";
+        // }
+
+        $request->validate([
+            'title' => 'required',
+            'image' => 'required|image|max:2048',
+        ]);
+
+        $path = $request->file("image")->store("posts");
+
+        Post::create([
+            'title' => $request->title,
+            'body' => 'Hello Laravel 1358',
+            'subtitle' => 'Hello Laravel 1358',
+            'image' => $path,
+            'views' => 0,
+            'user_id' => 1
+        ]);
+
+        if($request->hasFile('image')){
+            $file=$request->file('image');
+            return $file->getClientOriginalName();
+        }
+
+    }
 }
