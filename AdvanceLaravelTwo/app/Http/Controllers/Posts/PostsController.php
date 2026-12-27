@@ -86,36 +86,45 @@ class PostsController extends Controller
         return view("upload-files");
     }
 
+    
     public function storeFile(Request $request){
-
-        //$file = $request->file("image");
-
-        // if($request->hasFile("image") && $file->isValid()){
-        //     return $file;
-        // } else {
-        //     echo "file not uploaded";
-        // }
 
         $request->validate([
             'title' => 'required',
-            'image' => 'required|image|max:2048',
+            'image.*' => 'required|image|max:2048',
         ]);
 
-        $path = $request->file("image")->store("posts");
+        // $path = $request->file("image")->store("posts");
 
-        Post::create([
-            'title' => $request->title,
-            'body' => 'Hello Laravel 1358',
-            'subtitle' => 'Hello Laravel 1358',
-            'image' => $path,
-            'views' => 0,
-            'user_id' => 1
-        ]);
+        // return $path;    
 
         if($request->hasFile('image')){
-            $file=$request->file('image');
-            return $file->getClientOriginalName();
-        }
+            foreach($request->file('image') as $file) {
+                $path = $file->store('posts');
 
+                Post::create([    
+                    'title' => $request->title,
+                    'body' => 'Hello Laravel 1749',
+                    'subtitle' => 'Hello Laravel 1749',
+                    'image' => $path,
+                    'views' => 0,
+                    'user_id' => 1
+                ]);
+            }
+        }
+    
+        // Post::create([
+
+    
+        //     'title' => $request->title,
+        //     'body' => 'Hello Laravel 1749',
+        //     'subtitle' => 'Hello Laravel 1749',
+        //     'image' => $path,
+        //     'views' => 0,
+        //     'user_id' => 1
+        // ]);
+
+        // return redirect('/file-upload-form')
+        //     ->with('success', 'File uploaded successfully!');
     }
 }

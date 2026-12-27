@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 27, 2026 at 10:23 AM
+-- Generation Time: Dec 27, 2026 at 01:22 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -171,7 +171,15 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
 (10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
 (11, 'My Extra Post', 1, 'Hello Laravel Extra Post', 'Hello Laravel Extra Post', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '0', 0, NULL),
-(13, 'post 1406', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/Ke5uwalL65aowlPGKjmuXRf6ib1olqEuRn8aJ7oC.png', '2026-12-27 03:06:12', '2026-12-27 03:06:12', '0', 0, NULL);
+(13, 'post 1406', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/Ke5uwalL65aowlPGKjmuXRf6ib1olqEuRn8aJ7oC.png', '2026-12-27 03:06:12', '2026-12-27 03:06:12', '0', 0, NULL),
+(14, 'title 1634', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/cn0yafEMmXkicWuEW4E9kZpqnY8QBsAvR2wpWDlk.png', '2026-12-27 05:34:27', '2026-12-27 05:34:27', '0', 0, NULL),
+(15, 'title 16w7', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/GmYIUgy1renwH2QzESIoWPdsRd97Q7FbwRqhg6G3.png', '2026-12-27 05:38:05', '2026-12-27 05:38:05', '0', 0, NULL),
+(16, 'title 1640', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/2q3KodQgCJRyUJ1U3QniOix1EJgCBfnSZigSsHer.png', '2026-12-27 05:40:42', '2026-12-27 05:40:42', '0', 0, NULL),
+(17, 'title 1646', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/liLrL7oktNeUPlUxQOU1l0dsuw9i4aT4nYkOSCzL.png', '2026-12-27 05:46:20', '2026-12-27 05:46:20', '0', 0, NULL),
+(18, 'title 1648', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/jK25H4PdQCv4noOMaOLt43dY5au4J6N2mVU94g36.png', '2026-12-27 05:48:50', '2026-12-27 05:48:50', '0', 0, NULL),
+(19, 'title 1656', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/QikJpZCfjBH2cB4d0BQJDmlhANSaim0VB7LdM0ZQ.png', '2026-12-27 06:07:15', '2026-12-27 06:07:15', '0', 0, NULL),
+(20, 'title 1717', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/9m0TmDv89GfY3eXD3wyA5cy9R7iTEzJUVsVajQKc.png', '2026-12-27 06:18:01', '2026-12-27 06:18:01', '0', 0, NULL),
+(21, 'aaaaaaaaaaaaaaaaaaaaaaaaa', 1, 'Hello Laravel 1749', 'Hello Laravel 1749', 'posts/VcwXj70LH5mBQwPRWo2feXW1AEZBlnPqh7QN1VJz.png', '2026-12-27 06:50:39', '2026-12-27 06:50:39', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -410,7 +418,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `post_tag`

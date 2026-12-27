@@ -14,30 +14,12 @@ Route::get('/', function () {
 
 Route::get('/create-user', function () {
 
-    // App\Models\Tag::create([
-    //     'name' => "Tech",
-    // ]);
-
     $post = App\Models\Post::find(7);
 
     $post->update([
         "title" => "new title updated"
 
     ]);
-
-    // App\Models\User::create([
-    //     'name'=>'Deepika',
-    //     'email' => 'Deepika@gmail.com',
-    //     'password' =>'password123',
-    // ]);
-
-    // Post::create([
-    //     'title' => 'Title for post seven',
-    //     'body' => 'bio 7',
-    //     'subtitle' => 'bio 7',
-    //     'user_id' => 2,
-    //     'image' => 'pic.png'
-    // ]);
 
     return 'Each word capitalize successfully!';
 
@@ -85,5 +67,5 @@ Route::get('/all-posts-query', [PostsController::class, 'queryBuilder']);
 
 Route::get('/file-upload-form', [PostsController::class, 'fileForm']);
 
-Route::post('/store-file-upload-form', [PostsController::class, 'storeFile'])->name("file.store");
-
+Route::post('/store-file-upload-form', [PostsController::class, 'storeFile'])
+    ->name('file.store');
