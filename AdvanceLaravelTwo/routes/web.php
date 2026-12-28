@@ -69,3 +69,7 @@ Route::get('/file-upload-form', [PostsController::class, 'fileForm']);
 
 Route::post('/store-file-upload-form', [PostsController::class, 'storeFile'])
     ->name('file.store');
+
+Route::get('/post-image/{id}', [PostsController::class, 'displayImage']);
+
+    

@@ -23,7 +23,7 @@
 
     <div>
         <label>Post Image</label>
-        <input type="file" name="image[]" multiple>
+        <input type="file" name="image">
     </div>
 
     <button type="submit">Upload</button>

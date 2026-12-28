@@ -9,6 +9,7 @@ use App\Models\Tag;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostsController extends Controller
 {
@@ -87,44 +88,41 @@ class PostsController extends Controller
     }
 
     
+    
     public function storeFile(Request $request){
 
         $request->validate([
             'title' => 'required',
+            'image' => 'required',
             'image.*' => 'required|image|max:2048',
         ]);
 
-        // $path = $request->file("image")->store("posts");
+        $path = $request->file('image')->store('posts','public');
 
-        // return $path;    
+        Post::create([
+            'title' => $request->title,
+            'body' => 'Hello Laravel',
+            'subtitle' => 'Hello Laravel',
+            'image' => $path,
+            'view' => 0,
+            'user_id' => 1
+        ]);
 
-        if($request->hasFile('image')){
-            foreach($request->file('image') as $file) {
-                $path = $file->store('posts');
+        return back()->with('success', 'Images uploaded successfully!');
+    }
 
-                Post::create([    
-                    'title' => $request->title,
-                    'body' => 'Hello Laravel 1749',
-                    'subtitle' => 'Hello Laravel 1749',
-                    'image' => $path,
-                    'views' => 0,
-                    'user_id' => 1
-                ]);
-            }
-        }
-    
-        // Post::create([
+    public function displayImage($id){
+        $post = Post::find($id);
 
-    
-        //     'title' => $request->title,
-        //     'body' => 'Hello Laravel 1749',
-        //     'subtitle' => 'Hello Laravel 1749',
-        //     'image' => $path,
-        //     'views' => 0,
-        //     'user_id' => 1
-        // ]);
+        // $url = $post->image;
 
-        // return redirect('/file-upload-form')
-        //     ->with('success', 'File uploaded successfully!');
+        //return view("post-single",compact("post"));
+        //$url = Storage::disk('public')->url($path);
+
+        //Storage::disk('public')->delete($post->image);
+
+        //Storage::disk('local')->put('test.txt','Hello Laravel');
+
+        return Storage::disk('local')->get('test.txt');
     }
 }

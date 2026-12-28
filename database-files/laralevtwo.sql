@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 27, 2026 at 01:22 PM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 28, 2026 at 02:17 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -179,7 +179,9 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (18, 'title 1648', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/jK25H4PdQCv4noOMaOLt43dY5au4J6N2mVU94g36.png', '2026-12-27 05:48:50', '2026-12-27 05:48:50', '0', 0, NULL),
 (19, 'title 1656', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/QikJpZCfjBH2cB4d0BQJDmlhANSaim0VB7LdM0ZQ.png', '2026-12-27 06:07:15', '2026-12-27 06:07:15', '0', 0, NULL),
 (20, 'title 1717', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/9m0TmDv89GfY3eXD3wyA5cy9R7iTEzJUVsVajQKc.png', '2026-12-27 06:18:01', '2026-12-27 06:18:01', '0', 0, NULL),
-(21, 'aaaaaaaaaaaaaaaaaaaaaaaaa', 1, 'Hello Laravel 1749', 'Hello Laravel 1749', 'posts/VcwXj70LH5mBQwPRWo2feXW1AEZBlnPqh7QN1VJz.png', '2026-12-27 06:50:39', '2026-12-27 06:50:39', '0', 0, NULL);
+(21, 'aaaaaaaaaaaaaaaaaaaaaaaaa', 1, 'Hello Laravel 1749', 'Hello Laravel 1749', 'posts/VcwXj70LH5mBQwPRWo2feXW1AEZBlnPqh7QN1VJz.png', '2026-12-27 06:50:39', '2026-12-27 06:50:39', '0', 0, NULL),
+(22, 'title twenty six evening', 1, 'Hello Laravel', 'Hello Laravel', 'posts/FUaMgdAgl2d3OB0mfs9JYNTemxVDXk80swoap03x.png', '2026-12-28 07:26:31', '2026-12-28 07:26:31', '0', 0, NULL),
+(23, 'title thirty nine', 1, 'Hello Laravel', 'Hello Laravel', 'posts/onTs9LtwsGp74asfSJJxAMKhuPmG7uYmgBVAswMi.png', '2026-12-28 07:40:16', '2026-12-28 07:40:16', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -246,10 +248,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('bNw6lULWSeGqOVNvyJvk93ilvvBanyVH73H6SCtl', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVFJicWdYYnczMnBuZjNDa1VaWk16dW5MSnFZMmpOUFA1M1FZaFhyMiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMtcXVlcnkiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1798118194),
-('EFsH5SNUuxddtXVGxywnxzV7VZwlWJp7DXQQen31', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiRmNFb29nVHdTQzBXcTVYZGpTOGRTR1libU51R3hDQ253M0ZzUG5UQiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMtc3RhdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1798031075),
-('jrZtDA7bMIAwgmfhzlAU5wvzLjqNq04SsPmFWdjb', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiU2V0VzMyeHI2Ynp5cjdRWnFHcFFnSE9FaVVDR3JzQzJwb09SUlVGdSI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1797855581),
-('qe7AVSP8UhcNqbwEkRV4BdOp5dDcx1fK0c6sjagR', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiMGJwV1g3YVVaMkkzU0d2Vndlem5QSDZ2bGhQRDNmM1hQZkdzVko2NyI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hbGwtcG9zdHMiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1797859342);
+('JXIkWxEXAarN5od2usYF9kGw8XmOLLEJWGpjuJBa', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiOFpCVTdkRUFYNjJTVDB6RGFZdEg5d3dMMDRJaVFXTGhGNFRWaGJlaiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wb3N0LWltYWdlLzIzIjtzOjU6InJvdXRlIjtOO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', 1798463781);
 
 -- --------------------------------------------------------
 
@@ -418,7 +417,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `post_tag`
