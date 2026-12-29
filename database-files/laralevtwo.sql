@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 28, 2026 at 02:17 PM
+-- Generation Time: Dec 29, 2026 at 02:19 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.3.37
 
@@ -32,6 +32,14 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-user@gmail.com|127.0.0.1', 'i:1;', 1798549978),
+('laravel-cache-user@gmail.com|127.0.0.1:timer', 'i:1798549978;', 1798549978);
 
 -- --------------------------------------------------------
 
@@ -248,7 +256,8 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('JXIkWxEXAarN5od2usYF9kGw8XmOLLEJWGpjuJBa', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiOFpCVTdkRUFYNjJTVDB6RGFZdEg5d3dMMDRJaVFXTGhGNFRWaGJlaiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wb3N0LWltYWdlLzIzIjtzOjU6InJvdXRlIjtOO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', 1798463781);
+('JXIkWxEXAarN5od2usYF9kGw8XmOLLEJWGpjuJBa', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiOFpCVTdkRUFYNjJTVDB6RGFZdEg5d3dMMDRJaVFXTGhGNFRWaGJlaiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MzU6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9wb3N0LWltYWdlLzIzIjtzOjU6InJvdXRlIjtOO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', 1798463781),
+('TfvyThz20H9erGbD09EGGjWicKYicQ6UiW2SeThF', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoidnJiZWMwSldTRUUwSjJ4VjBYN2F5ODFNdjh3NWdpSUJEZDYxT3dYcyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7czo1OiJyb3V0ZSI7Tjt9fQ==', 1798550016);
 
 -- --------------------------------------------------------
 
@@ -296,7 +305,8 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
 (1, 'Ravi Sharma', 'ravi@example.com', NULL, '$2y$12$RkfRZL/uJaHwm27/DPHf5O9GkQER0cwaYhiIP21QSTY0W5WYiqGOK', NULL, '2026-12-13 09:02:06', '2026-12-13 09:02:06'),
-(2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30');
+(2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30'),
+(3, 'user@gmail.com', 'user@gmail.com', NULL, '$2y$12$s6UwJ3g/cYMcxMqpALVAc.H2YFVSLWWujg4KaicYKROC0yi6FRZNW', NULL, '2026-12-29 07:42:39', '2026-12-29 07:42:39');
 
 --
 -- Indexes for dumped tables
@@ -441,7 +451,7 @@ ALTER TABLE `tags`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
