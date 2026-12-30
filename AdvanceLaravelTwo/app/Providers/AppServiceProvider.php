@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
@@ -24,5 +25,9 @@ class AppServiceProvider extends ServiceProvider
         //Model::preventLazyLoading();
 
         Paginator::useBootstrap();
+
+        Gate::define("is-admin", function($user){
+            return $user->role === "admin";
+        });
     }
 }

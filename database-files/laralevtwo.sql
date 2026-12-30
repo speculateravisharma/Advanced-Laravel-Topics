@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 29, 2026 at 02:19 PM
--- Server version: 10.11.19-MariaDB
--- PHP Version: 8.3.37
+-- Generation Time: Dec 30, 2026 at 03:20 AM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -32,14 +32,6 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `cache`
---
-
-INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
-('laravel-cache-user@gmail.com|127.0.0.1', 'i:1;', 1798549978),
-('laravel-cache-user@gmail.com|127.0.0.1:timer', 'i:1798549978;', 1798549978);
 
 -- --------------------------------------------------------
 
@@ -131,7 +123,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (8, '2026_12_14_005116_create_post_tag_table', 3),
 (9, '2026_12_19_140403_add_status_to_posts_table', 4),
 (10, '2026_12_23_125439_add_views_to_posts_table', 5),
-(11, '2026_12_24_030607_add_soft_deletes_to_posts_table', 6);
+(11, '2026_12_24_030607_add_soft_deletes_to_posts_table', 6),
+(12, '2026_12_30_003336_add_role_to_users_table', 7),
+(13, '2026_12_30_005256_ensure_role_column_exists_in_users_table', 8);
 
 -- --------------------------------------------------------
 
@@ -189,7 +183,10 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (20, 'title 1717', 1, 'Hello Laravel 1358', 'Hello Laravel 1358', 'posts/9m0TmDv89GfY3eXD3wyA5cy9R7iTEzJUVsVajQKc.png', '2026-12-27 06:18:01', '2026-12-27 06:18:01', '0', 0, NULL),
 (21, 'aaaaaaaaaaaaaaaaaaaaaaaaa', 1, 'Hello Laravel 1749', 'Hello Laravel 1749', 'posts/VcwXj70LH5mBQwPRWo2feXW1AEZBlnPqh7QN1VJz.png', '2026-12-27 06:50:39', '2026-12-27 06:50:39', '0', 0, NULL),
 (22, 'title twenty six evening', 1, 'Hello Laravel', 'Hello Laravel', 'posts/FUaMgdAgl2d3OB0mfs9JYNTemxVDXk80swoap03x.png', '2026-12-28 07:26:31', '2026-12-28 07:26:31', '0', 0, NULL),
-(23, 'title thirty nine', 1, 'Hello Laravel', 'Hello Laravel', 'posts/onTs9LtwsGp74asfSJJxAMKhuPmG7uYmgBVAswMi.png', '2026-12-28 07:40:16', '2026-12-28 07:40:16', '0', 0, NULL);
+(23, 'title thirty nine', 1, 'Hello Laravel', 'Hello Laravel', 'posts/onTs9LtwsGp74asfSJJxAMKhuPmG7uYmgBVAswMi.png', '2026-12-28 07:40:16', '2026-12-28 07:40:16', '0', 0, NULL),
+(24, 'post with gates', 1, 'Hello Laravel', 'Hello Laravel', 'image.png', '2026-12-29 20:43:20', '2026-12-29 20:43:20', '0', 0, NULL),
+(25, 'post with gates', 1, 'Hello Laravel', 'Hello Laravel', 'image.png', '2026-12-29 20:47:15', '2026-12-29 20:47:15', '0', 0, NULL),
+(26, 'post with gates 0748', 1, 'Hello Laravel 0748', 'Hello Laravel 0748', 'image.png', '2026-12-29 20:48:31', '2026-12-29 20:48:31', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -296,17 +293,18 @@ CREATE TABLE `users` (
   `password` varchar(255) NOT NULL,
   `remember_token` varchar(100) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `role` varchar(255) NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Ravi Sharma', 'ravi@example.com', NULL, '$2y$12$RkfRZL/uJaHwm27/DPHf5O9GkQER0cwaYhiIP21QSTY0W5WYiqGOK', NULL, '2026-12-13 09:02:06', '2026-12-13 09:02:06'),
-(2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30'),
-(3, 'user@gmail.com', 'user@gmail.com', NULL, '$2y$12$s6UwJ3g/cYMcxMqpALVAc.H2YFVSLWWujg4KaicYKROC0yi6FRZNW', NULL, '2026-12-29 07:42:39', '2026-12-29 07:42:39');
+INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `role`) VALUES
+(1, 'Ravi Sharma', 'ravi@example.com', NULL, '$2y$12$RkfRZL/uJaHwm27/DPHf5O9GkQER0cwaYhiIP21QSTY0W5WYiqGOK', NULL, '2026-12-13 09:02:06', '2026-12-13 09:02:06', 'user'),
+(2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30', 'user'),
+(4, 'user1@gmail.com', 'user1@gmail.com', NULL, '$2y$12$tnqi/RmXnxYGV0e9W4eBnOtxECYIz60dA4OwNt2QHdhNdw4AtjvDW', NULL, '2026-12-29 19:57:17', '2026-12-29 19:57:17', 'admin');
 
 --
 -- Indexes for dumped tables
@@ -421,13 +419,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `post_tag`
@@ -451,7 +449,7 @@ ALTER TABLE `tags`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables

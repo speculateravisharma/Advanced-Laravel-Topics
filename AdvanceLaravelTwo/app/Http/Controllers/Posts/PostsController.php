@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Posts;
 
+use Illuminate\Support\Facades\Gate;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
@@ -112,17 +113,27 @@ class PostsController extends Controller
     }
 
     public function displayImage($id){
+
         $post = Post::find($id);
 
-        // $url = $post->image;
-
-        //return view("post-single",compact("post"));
-        //$url = Storage::disk('public')->url($path);
-
-        //Storage::disk('public')->delete($post->image);
-
-        //Storage::disk('local')->put('test.txt','Hello Laravel');
-
         return Storage::disk('local')->get('test.txt');
+    }
+
+    public function createPost()
+    {
+        if (Gate::denies('is-admin')) {
+            abort(403);
+        }
+
+        Post::create([
+            'title' => 'post with gates 0748',
+            'body' => 'Hello Laravel 0748',
+            'subtitle' => 'Hello Laravel 0748',
+            'image' => 'image.png',
+            'view' => 0,
+            'user_id' => 1
+        ]);
+
+        return 'Post created successfully!';
     }
 }

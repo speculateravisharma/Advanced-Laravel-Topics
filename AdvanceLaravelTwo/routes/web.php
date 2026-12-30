@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Posts\PostsController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -18,3 +19,10 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/admin-panel', function(){
+    return view("admin.index");
+})->middleware('auth')->can("is-admin");
+
+
+Route::get('/create-posts', [PostsController::class,'createPost'])->middleware('auth');
