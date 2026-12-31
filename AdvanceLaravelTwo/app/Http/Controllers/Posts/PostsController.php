@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Posts;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use App\Models\User;
 use App\Http\Controllers\Controller;
@@ -11,9 +12,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class PostsController extends Controller
 {
+    use AuthorizesRequests;
     public function show(Post $post)
     {
         return $post;
@@ -119,21 +122,22 @@ class PostsController extends Controller
         return Storage::disk('local')->get('test.txt');
     }
 
-    public function createPost()
-    {
-        if (Gate::denies('is-admin')) {
-            abort(403);
-        }
+    public function updatePosts($id) {
 
-        Post::create([
-            'title' => 'post with gates 0748',
-            'body' => 'Hello Laravel 0748',
-            'subtitle' => 'Hello Laravel 0748',
+        $post = Post::find($id);
+        
+        $this->authorize('update',$post);
+
+        $post->update([
+            'title' => 'Updated with new Policies from user with current ID',
+            'body' => 'Hello Laravel 0847',
+            'subtitle' => 'Hello Laravel 0847',
             'image' => 'image.png',
             'view' => 0,
-            'user_id' => 1
         ]);
 
-        return 'Post created successfully!';
+        return 'Post updated successfully!';
     }
+
+
 }

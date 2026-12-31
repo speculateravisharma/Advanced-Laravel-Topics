@@ -26,3 +26,6 @@ Route::get('/admin-panel', function(){
 
 
 Route::get('/create-posts', [PostsController::class,'createPost'])->middleware('auth');
+
+Route::get('/update-posts/{id}', [PostsController::class,'updatePosts'])->middleware('auth');
+

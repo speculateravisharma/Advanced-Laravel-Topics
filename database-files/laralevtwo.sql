@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 30, 2026 at 03:20 AM
+-- Generation Time: Dec 31, 2026 at 05:04 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -186,7 +186,8 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (23, 'title thirty nine', 1, 'Hello Laravel', 'Hello Laravel', 'posts/onTs9LtwsGp74asfSJJxAMKhuPmG7uYmgBVAswMi.png', '2026-12-28 07:40:16', '2026-12-28 07:40:16', '0', 0, NULL),
 (24, 'post with gates', 1, 'Hello Laravel', 'Hello Laravel', 'image.png', '2026-12-29 20:43:20', '2026-12-29 20:43:20', '0', 0, NULL),
 (25, 'post with gates', 1, 'Hello Laravel', 'Hello Laravel', 'image.png', '2026-12-29 20:47:15', '2026-12-29 20:47:15', '0', 0, NULL),
-(26, 'post with gates 0748', 1, 'Hello Laravel 0748', 'Hello Laravel 0748', 'image.png', '2026-12-29 20:48:31', '2026-12-29 20:48:31', '0', 0, NULL);
+(26, 'post with gates 0748', 1, 'Hello Laravel 0748', 'Hello Laravel 0748', 'image.png', '2026-12-29 20:48:31', '2026-12-29 20:48:31', '0', 0, NULL),
+(29, 'Updated with new Policies from user with current ID', 5, 'Hello Laravel 0847', 'Hello Laravel 0847', 'image.png', '2026-12-30 21:59:15', '2026-12-30 22:31:40', '0', 0, NULL);
 
 -- --------------------------------------------------------
 
@@ -304,7 +305,8 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `role`) VALUES
 (1, 'Ravi Sharma', 'ravi@example.com', NULL, '$2y$12$RkfRZL/uJaHwm27/DPHf5O9GkQER0cwaYhiIP21QSTY0W5WYiqGOK', NULL, '2026-12-13 09:02:06', '2026-12-13 09:02:06', 'user'),
 (2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30', 'user'),
-(4, 'user1@gmail.com', 'user1@gmail.com', NULL, '$2y$12$tnqi/RmXnxYGV0e9W4eBnOtxECYIz60dA4OwNt2QHdhNdw4AtjvDW', NULL, '2026-12-29 19:57:17', '2026-12-29 19:57:17', 'admin');
+(4, 'user1@gmail.com', 'user1@gmail.com', NULL, '$2y$12$tnqi/RmXnxYGV0e9W4eBnOtxECYIz60dA4OwNt2QHdhNdw4AtjvDW', NULL, '2026-12-29 19:57:17', '2026-12-29 19:57:17', 'admin'),
+(5, 'user2@gmail.com', 'user2@gmail.com', NULL, '$2y$12$ZiTlD3p55ZGzJqp6E8HxKeoVmBJdhpzQCOh1GeYm8B.rWuOGnHwim', NULL, '2026-12-30 21:44:37', '2026-12-30 21:44:37', 'user');
 
 --
 -- Indexes for dumped tables
@@ -425,7 +427,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `posts`
 --
 ALTER TABLE `posts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `post_tag`
@@ -449,7 +451,7 @@ ALTER TABLE `tags`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Constraints for dumped tables
