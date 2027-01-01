@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 01, 2027 at 06:31 PM
+-- Generation Time: Jan 01, 2027 at 07:06 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -32,6 +32,14 @@ CREATE TABLE `cache` (
   `value` mediumtext NOT NULL,
   `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-fe5dbbcea5ce7e2988b8c69bcfdfde8904aabc1f', 'i:1;', 1798826444),
+('laravel-cache-fe5dbbcea5ce7e2988b8c69bcfdfde8904aabc1f:timer', 'i:1798826444;', 1798826444);
 
 -- --------------------------------------------------------
 
@@ -303,7 +311,8 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `re
 (4, 'user1@gmail.com', 'user1@gmail.com', NULL, '$2y$12$tnqi/RmXnxYGV0e9W4eBnOtxECYIz60dA4OwNt2QHdhNdw4AtjvDW', NULL, '2026-12-29 19:57:17', '2026-12-29 19:57:17', 'admin'),
 (5, 'user2@gmail.com', 'user2@gmail.com', NULL, '$2y$12$ZiTlD3p55ZGzJqp6E8HxKeoVmBJdhpzQCOh1GeYm8B.rWuOGnHwim', NULL, '2026-12-30 21:44:37', '2026-12-30 21:44:37', 'user'),
 (6, 'user3@gmail.com', 'user3@gmail.com', NULL, '$2y$12$iRcJxDE8RLCT3SwT.Moy4OIzTyDXycrqnV9JldOqVO8NlpZd99g22', NULL, '2026-12-31 22:05:24', '2026-12-31 22:05:24', 'user'),
-(7, 'user4@gmail.com', 'user4@gmail.com', NULL, '$2y$12$ISetkfCblk2VasV6yG9.8eEhgIhYFBQfqmhD4zr/h3Mm6JG9Gnhh6', NULL, '2027-01-01 10:53:58', '2027-01-01 10:53:58', 'user');
+(7, 'user4@gmail.com', 'user4@gmail.com', NULL, '$2y$12$ISetkfCblk2VasV6yG9.8eEhgIhYFBQfqmhD4zr/h3Mm6JG9Gnhh6', NULL, '2027-01-01 10:53:58', '2027-01-01 10:53:58', 'user'),
+(8, 'hello2@gmail.com', 'hello2@gmail.com', '2027-01-01 12:29:44', '$2y$12$jGJz.d7Ij7VGCGBYzX8T6uEr8zIQ9CJowS3E8mkCQbR6Jb9h5x3G.', NULL, '2027-01-01 12:27:54', '2027-01-01 12:29:44', 'user');
 
 --
 -- Indexes for dumped tables
@@ -448,7 +457,7 @@ ALTER TABLE `tags`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- Constraints for dumped tables
