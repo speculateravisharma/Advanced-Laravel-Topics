@@ -9,9 +9,9 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    //return view('dashboard');
+    return view('dashboard');
 
-    return auth()->user()->hasVerifiedEmail();
+    //return auth()->user()->hasVerifiedEmail();
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
