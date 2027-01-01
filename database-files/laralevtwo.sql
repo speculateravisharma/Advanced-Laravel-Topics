@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 31, 2026 at 05:04 AM
+-- Generation Time: Jan 01, 2027 at 06:31 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -169,7 +169,6 @@ INSERT INTO `posts` (`id`, `title`, `user_id`, `subtitle`, `body`, `image`, `cre
 (3, 'third post', 2, 'third learning laravel 12', 'third This is my first post created using Laravel.', 'thirdpic.jpg', '2026-12-03 14:39:24', '2026-12-09 14:39:24', '1', 0, NULL),
 (4, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-13 18:06:06', '2026-12-24 23:18:03', '1', 101, NULL),
 (6, 'title 2', 1, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-24 07:31:20', '0', 0, '2026-12-24 07:31:20'),
-(7, 'title 3', 2, 'bio 2', 'bio 2', 'pic.png', '2026-12-18 02:27:34', '2026-12-23 21:54:20', '1', 0, NULL),
 (9, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
 (10, 'My Fourth Post', 1, 'Hello Laravel 4', 'Hello Laravel 4', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '1', 0, NULL),
 (11, 'My Extra Post', 1, 'Hello Laravel Extra Post', 'Hello Laravel Extra Post', 'laravel.png', '2026-12-18 16:03:23', '2026-12-18 16:03:23', '0', 0, NULL),
@@ -213,11 +212,7 @@ INSERT INTO `post_tag` (`id`, `post_id`, `tag_id`, `created_at`, `updated_at`) V
 (18, 4, 3, NULL, NULL),
 (19, 6, 1, NULL, NULL),
 (20, 6, 2, NULL, NULL),
-(21, 6, 3, NULL, NULL),
-(22, 7, 1, NULL, NULL),
-(23, 7, 2, NULL, NULL),
-(24, 7, 1, NULL, NULL),
-(25, 7, 2, NULL, NULL);
+(21, 6, 3, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -306,7 +301,9 @@ INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `re
 (1, 'Ravi Sharma', 'ravi@example.com', NULL, '$2y$12$RkfRZL/uJaHwm27/DPHf5O9GkQER0cwaYhiIP21QSTY0W5WYiqGOK', NULL, '2026-12-13 09:02:06', '2026-12-13 09:02:06', 'user'),
 (2, 'Amit Kumar', 'amit@example.com', NULL, '$2y$12$mdShwRKjewajfGN1lDkwleisamxp4N8EOsWGNK56qkHuX3.P0cfRa', NULL, '2026-12-13 09:06:30', '2026-12-13 09:06:30', 'user'),
 (4, 'user1@gmail.com', 'user1@gmail.com', NULL, '$2y$12$tnqi/RmXnxYGV0e9W4eBnOtxECYIz60dA4OwNt2QHdhNdw4AtjvDW', NULL, '2026-12-29 19:57:17', '2026-12-29 19:57:17', 'admin'),
-(5, 'user2@gmail.com', 'user2@gmail.com', NULL, '$2y$12$ZiTlD3p55ZGzJqp6E8HxKeoVmBJdhpzQCOh1GeYm8B.rWuOGnHwim', NULL, '2026-12-30 21:44:37', '2026-12-30 21:44:37', 'user');
+(5, 'user2@gmail.com', 'user2@gmail.com', NULL, '$2y$12$ZiTlD3p55ZGzJqp6E8HxKeoVmBJdhpzQCOh1GeYm8B.rWuOGnHwim', NULL, '2026-12-30 21:44:37', '2026-12-30 21:44:37', 'user'),
+(6, 'user3@gmail.com', 'user3@gmail.com', NULL, '$2y$12$iRcJxDE8RLCT3SwT.Moy4OIzTyDXycrqnV9JldOqVO8NlpZd99g22', NULL, '2026-12-31 22:05:24', '2026-12-31 22:05:24', 'user'),
+(7, 'user4@gmail.com', 'user4@gmail.com', NULL, '$2y$12$ISetkfCblk2VasV6yG9.8eEhgIhYFBQfqmhD4zr/h3Mm6JG9Gnhh6', NULL, '2027-01-01 10:53:58', '2027-01-01 10:53:58', 'user');
 
 --
 -- Indexes for dumped tables
@@ -451,7 +448,7 @@ ALTER TABLE `tags`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Constraints for dumped tables

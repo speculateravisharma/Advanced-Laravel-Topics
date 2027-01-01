@@ -7,6 +7,7 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
 
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -24,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
     {
         //Model::preventLazyLoading();
 
-        Paginator::useBootstrap();
+        Paginator::useBootstrapFive();
 
         Gate::define("is-admin", function($user){
             return $user->role === "admin";

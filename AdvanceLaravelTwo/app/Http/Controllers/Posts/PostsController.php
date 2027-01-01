@@ -140,4 +140,24 @@ class PostsController extends Controller
     }
 
 
+    public function deletePosts($id) {
+
+        $post = Post::find($id);
+        
+        $this->authorize('delete',$post);
+
+        $post->forceDelete();
+
+        return 'Deleted successfully!';
+    }
+
+
+
+    public function allPosts()
+    {
+        Post::withTrashed()->find(29)->restore();
+        $posts = Post::paginate(2);
+
+        return view("all-posts", compact("posts"));
+    }
 }

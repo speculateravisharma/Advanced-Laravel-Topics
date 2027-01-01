@@ -29,3 +29,8 @@ Route::get('/create-posts', [PostsController::class,'createPost'])->middleware('
 
 Route::get('/update-posts/{id}', [PostsController::class,'updatePosts'])->middleware('auth');
 
+Route::get('/all-posts', [PostsController::class, 'allPosts'])
+    ->middleware('auth');
+
+Route::get('/delete-posts/{id}', [PostsController::class, 'deletePosts'])
+    ->middleware('auth');
